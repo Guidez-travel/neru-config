@@ -50,8 +50,38 @@ A custom mode (`[modes.mouse]`) with no overlay: the cursor only moves when a ke
 
 `p` measures distance from where the cursor was before the first press, so repeated presses spread outward from that spot. Moving the cursor any other way starts the cycle over.
 
-## Other modes
+## Scroll mode
 
-- W/A/S/D nudge the cursor 10 px in scroll, grid and recursive grid modes too, and `q` exits each of them.
-- In scroll mode, Cmd+J and Cmd+K scroll with Cmd held, which zooms in most apps.
-- The recursive grid is 2x2 on `u` `i` `j` `k`.
+Neru's default scroll keys (`j`/`k`, `h`/`l`, `u`, `gg`, Shift+G) still apply. These are added on top:
+
+| Key | What it does |
+|---|---|
+| W/A/S/D | Move the cursor 10 px, to pick what gets scrolled |
+| `y` | Page down (pairs with `u` for page up; `d` is taken by cursor-right) |
+| Cmd+J / Cmd+K | Scroll down / up with Cmd held, which zooms in most apps |
+| Shift+L / Shift+R | Left / right click, then exit |
+| `q` | Exit |
+
+## Grid mode
+
+Cell labels use `fghjklzxcvbnmeru`, leaving W/A/S/D free for cursor movement.
+
+| Key | What it does |
+|---|---|
+| W/A/S/D | Move the cursor 10 px |
+| Shift+L / Shift+R | Left / right click, then exit |
+| Ctrl+Shift+L / Ctrl+Shift+R | Same, so the global click keys also work inside the mode |
+| `q` | Exit |
+
+## Recursive grid mode
+
+A 2x2 grid on `u` `i` `j` `k`: each press keeps one quarter.
+
+| Key | What it does |
+|---|---|
+| `u` / `i` / `j` / `k` | Keep the top-left / top-right / bottom-left / bottom-right quarter |
+| `b` | Go back one step |
+| W/A/S/D | Move the cursor 10 px |
+| Shift+L / Shift+R | Left / right click, then exit |
+| Ctrl+Shift+L / Ctrl+Shift+R | Same, so the global click keys also work inside the mode |
+| `q` | Exit |
