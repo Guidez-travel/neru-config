@@ -1,0 +1,108 @@
+
+[hotkeys]
+"Cmd+Alt+C" = "recursive_grid"
+"Cmd+Alt+X" = "recursive_grid --zoom-to-depth 2"   # grid starts at the cursor instead of the full screen
+"Cmd+Shift+S" = "scroll"
+"Cmd+Shift+G"     = "grid --action left_click"
+"Cmd+Alt+." = "hints --action left_click"
+"Cmd+Alt+O" = "action move_mouse --center"
+"Cmd+Alt+N" = "action move_monitor"
+"Ctrl+Shift+L" = "action left_click"
+"Ctrl+Shift+R" = "action right_click"
+"Cmd+Ctrl+Shift+L" = "action left_click --modifier cmd"
+"Cmd+Alt+M" = "mode mouse --toggle"
+"Cmd+Alt+P" = ["mode mouse", "exec ~/.config/neru/snap-next.py"]   # open mouse mode and snap to the nearest element
+
+
+[hints]
+auto_exit_actions = ["left_click", "right_click"]
+hint_characters = "asdfghjklzxcvbnm"
+background_color = "FFD700_1"
+
+
+
+
+[scroll]
+scroll_step = 25
+
+
+[scroll.hotkeys]
+"q" = "idle"
+"w" = "action move_mouse_relative --dx=0 --dy=-10"
+"a" = "action move_mouse_relative --dx=-10 --dy=0"
+"s" = "action move_mouse_relative --dx=0 --dy=10"
+"d" = "action move_mouse_relative --dx=10 --dy=0"
+"y" = "action page_down"   # pairs with u (page_up); d is taken by mouse-right
+"Cmd+J" = "action scroll_down --modifier cmd"   # same as holding Cmd while scrolling down (zoom)
+"Cmd+K" = "action scroll_up --modifier cmd"     # same as holding Cmd while scrolling up (zoom)
+"Shift+L" = ["action left_click", "idle"]
+"Shift+R" = ["action right_click", "idle"]
+
+
+[grid]
+# a/s/d/w are reserved for WASD mouse movement
+characters = "fghjklzxcvbnmeru"
+sublayer_keys = "bcefghijklmnprtuvxyz"
+
+
+[grid.hotkeys]
+"q" = "idle"
+"w" = "action move_mouse_relative --dx=0 --dy=-10"
+"a" = "action move_mouse_relative --dx=-10 --dy=0"
+"s" = "action move_mouse_relative --dx=0 --dy=10"
+"d" = "action move_mouse_relative --dx=10 --dy=0"
+"Shift+L"      = ["action left_click", "idle"]
+"Shift+R"      = ["action right_click", "idle"]
+"Ctrl+Shift+L" = ["action left_click", "idle"]
+"Ctrl+Shift+R" = ["action right_click", "idle"]
+
+
+[recursive_grid]
+grid_cols = 2
+grid_rows = 2
+keys = "uijk"
+
+
+[recursive_grid.hotkeys]
+"q" = "idle"
+"w" = "action move_mouse_relative --dx=0 --dy=-10"
+"a" = "action move_mouse_relative --dx=-10 --dy=0"
+"s" = "action move_mouse_relative --dx=0 --dy=10"
+"d" = "action move_mouse_relative --dx=10 --dy=0"
+"b" = "action backspace"
+"Shift+L"      = ["action left_click", "idle"]
+"Shift+R"      = ["action right_click", "idle"]
+"Ctrl+Shift+L" = ["action left_click", "idle"]
+"Ctrl+Shift+R" = ["action right_click", "idle"]
+
+
+[modes.mouse]
+indicator = "MOUSE"
+
+[modes.mouse.hotkeys]
+"q" = "idle"
+"Up"    = "action move_mouse_relative --dx=0 --dy=-10"
+"Down"  = "action move_mouse_relative --dx=0 --dy=10"
+"Left"  = "action move_mouse_relative --dx=-10 --dy=0"
+"Right" = "action move_mouse_relative --dx=10 --dy=0"
+"Shift+Up"    = "action move_mouse_relative --dx=0 --dy=-50"
+"Shift+Down"  = "action move_mouse_relative --dx=0 --dy=50"
+"Shift+Left"  = "action move_mouse_relative --dx=-50 --dy=0"
+"Shift+Right" = "action move_mouse_relative --dx=50 --dy=0"
+"w" = "action move_mouse_relative --dx=0 --dy=-10"
+"a" = "action move_mouse_relative --dx=-10 --dy=0"
+"s" = "action move_mouse_relative --dx=0 --dy=10"
+"d" = "action move_mouse_relative --dx=10 --dy=0"
+"Shift+W" = "action move_mouse_relative --dx=0 --dy=-50"
+"Shift+A" = "action move_mouse_relative --dx=-50 --dy=0"
+"Shift+S" = "action move_mouse_relative --dx=0 --dy=50"
+"Shift+D" = "action move_mouse_relative --dx=50 --dy=0"
+"v" = "action left_mouse_toggle"            # drag: press to hold the left button, press again to release
+"p" = "exec ~/.config/neru/snap-next.py"                # nearest clickable element; press again for the next nearest
+"Shift+P" = "exec ~/.config/neru/snap-next.py --back"   # undo the last p jump; repeat to return to the start
+"h" = "action snap --direction left"        # step to the next element that way
+"j" = "action snap --direction down"
+"k" = "action snap --direction up"
+"l" = "action snap --direction right"
+"Shift+L" = ["action left_click", "idle"]
+"Shift+R" = ["action right_click", "idle"]
